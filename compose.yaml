@@ -1,0 +1,28 @@
+# PostgreSQL 17 with pgvector, reachable only from this laptop (127.0.0.1).
+# Values come from .env, which scripts/bootstrap.ps1 creates. The data lives in the named volume
+# "localai-pgdata"; scripts/stop.ps1 never removes it.
+name: local-ai-workbench
+
+services:
+  db:
+    # Tag verified on Docker Hub on 20 Dec 2026. Digest is pinned in docs/adr/001-stack.md once pulled.
+    image: pgvector/pgvector:1.0.0-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/bootstrap.ps1 to create .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - localai-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 1g
+    shm_size: 256m
+
+volumes:
+  localai-pgdata:

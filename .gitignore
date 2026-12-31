@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Private data, uploads, exports, logs, reports and backups
+runtime/
+backups/
+
+# Build output and dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Python training environment and artifacts (weights stay private)
+training/.venv/
+training/artifacts/
+training/outputs/
+training/data/
+*.gguf
+*.safetensors
+
+# Editors and OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+desktop/node_modules/
+desktop/dist/

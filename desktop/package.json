@@ -1,0 +1,58 @@
+{
+  "name": "ai-workbench",
+  "productName": "AI Workbench",
+  "version": "1.0.0",
+  "description": "Local AI plus Claude, with projects and parallel agents",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/smoke.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "local.aiworkbench.app",
+    "productName": "AI Workbench",
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "node_modules/pdfjs-dist/**",
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "files": [
+      "src/**",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/@huggingface/transformers/dist/*.web*",
+      "!node_modules/@huggingface/transformers/dist/ort-wasm*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Workbench"
+    }
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "adm-zip": "^0.6.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

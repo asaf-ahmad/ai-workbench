@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:">
+<title>AI Workbench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand">Workbench<span class="logo">.</span></div>
+    <button id="newChat" class="primary wide">+ New chat</button>
+    <div class="tabs">
+      <button data-tab="chats" class="tab on">Chats</button>
+      <button data-tab="projects" class="tab">Projects</button>
+    </div>
+    <input id="search" class="search" placeholder="Search…">
+    <div id="list" class="list"></div>
+    <div class="side-foot">
+      <button class="link" data-go="home">Home</button>
+      <button class="link" data-go="team">Teams <span id="teamBadge" class="badge" style="display:none"></span></button>
+      <button class="link" data-go="schedule">Schedule</button>
+      <button class="link" data-go="learning">Learning</button>
+      <button class="link" data-go="import">Import</button>
+      <button class="link" data-go="settings">Settings</button>
+      <div id="status" class="status"></div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="drawer"></div>
+<div id="toast"></div>
+<script src="md.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
